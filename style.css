@@ -1,0 +1,343 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:rgba(255,255,255,0.65);
+  --accent:#ff6b6b;
+  --accent-2:#5eead4;
+  --glass:rgba(255,255,255,0.03);
+  --radius:12px;
+  --max-width:1100px;
+  --shadow: 0 6px 18px rgba(2,6,23,0.6);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071021 0%, #071827 60%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-weight:400;
+  line-height:1.5;
+}
+
+.container{
+  width:95%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:2.25rem 0;
+}
+
+.site-header{background:transparent;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,0.03)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.5rem 0}
+.brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:inherit}
+.avatar{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#051020}
+.avatar-img{width:48px;height:48px;border-radius:10px;object-fit:cover;display:block}
+.brand-text .name{display:block;font-weight:700}
+.brand-text .role{display:block;font-size:0.85rem;color:var(--muted)}
+
+.nav{display:flex;align-items:center}
+.nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,0.04);padding:0.45rem 0.6rem;border-radius:8px;color:var(--muted)}
+.nav-list{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+.nav-list a{color:var(--muted);text-decoration:none;padding:0.5rem 0.6rem;border-radius:8px}
+.nav-list a:hover{background:var(--glass);color:#fff}
+
+.tools{display:flex;gap:0.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 0.9rem;border-radius:10px;border:0;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#ff8a65);color:#061019;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start;padding-top:2.5rem;padding-bottom:2.5rem}
+.hero-left h1{font-family:'Playfair Display', serif;font-size:1.9rem;margin:0 0 0.5rem}
+.lead{color:#c5d0e8;max-width:60ch;font-weight:500}
+.profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:1.25rem;border-radius:14px;box-shadow:var(--shadow)}
+.profile-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--accent-2),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:800;color:#04202a;margin-bottom:0.75rem}
+.profile-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin-bottom:0.75rem}
+
+.skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.8rem;margin-top:1rem}
+.skill.card{padding:0.9rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);color:#eaf6ff;font-weight:600}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{background:var(--card);padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(3,6,20,0.6)}
+.card h3{margin-top:0}
+
+.site-footer{border-top:1px solid rgba(255,255,255,0.03);padding:1.6rem 0;background:transparent}
+.muted{color:var(--muted)}
+.small{font-size:0.9rem}
+
+.hero-right{display:flex;justify-content:flex-end}
+
+.cta{margin-top:1.25rem;display:flex;gap:0.75rem}
+
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);backdrop-filter:blur(6px)}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{background:linear-gradient(180deg,#071427,#051021);padding:1.25rem;border-radius:12px;max-width:520px;width:94%;box-shadow:var(--shadow)}
+.modal-close{float:right;background:none;border:0;color:var(--muted);font-size:1.1rem}
+.contact-form{display:grid;gap:0.5rem}
+.contact-form label{font-size:0.85rem}
+.contact-form input,.contact-form textarea{padding:0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.modal-actions{display:flex;gap:0.6rem;justify-content:flex-end;margin-top:0.5rem}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{justify-content:flex-start}
+  .nav-list{display:none;position:absolute;right:1rem;top:64px;background:linear-gradient(180deg,#071020,#03101a);padding:0.75rem;border-radius:10px;border:1px solid rgba(255,255,255,0.03);flex-direction:column}
+  .nav-toggle{display:inline-block}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+}
+
+/* Light theme: clean, high-contrast, Apple-like */
+body.light{
+  background:#ffffff;
+  color:#0b1220;
+}
+
+/* Header */
+body.light .site-header{
+  background:rgba(255,255,255,0.9);
+  border-bottom:1px solid #e6e9ee;
+  backdrop-filter:blur(6px) saturate(120%);
+}
+
+body.light .brand-text .name{color:#0b1220}
+body.light .brand-text .role{color:#66757f}
+
+/* Text, links, muted */
+body.light .container{color:inherit}
+body.light a{color:#0071e3}
+body.light a:hover{text-decoration:underline}
+body.light .muted{color:#6b7780}
+
+/* Cards and panels */
+body.light .card{background:#ffffff;border:1px solid #e6e9ee;color:#0b1220;box-shadow:0 8px 30px rgba(12,20,30,0.04)}
+body.light .skill.card{background:#fbfdff;border:1px solid #eef3f8;color:#0b1220}
+body.light .profile-card{background:#ffffff;border:1px solid #e6e9ee;color:#0b1220;box-shadow:0 12px 40px rgba(12,20,30,0.04)}
+body.light .profile-photo{box-shadow:0 8px 26px rgba(12,20,30,0.06);border:1px solid #eef3f8}
+
+/* Buttons */
+body.light .btn.primary{background:#0b1220;color:#ffffff}
+body.light .btn.ghost{background:transparent;border:1px solid #e6e9ee;color:#0b1220}
+body.light .btn.outline{background:transparent;border:1px solid #e6e9ee;color:#0b1220}
+
+/* Modal */
+body.light .modal-panel{background:#ffffff;color:#0b1220;border:1px solid #e6e9ee;box-shadow:0 20px 50px rgba(12,20,30,0.06)}
+
+/* Light mode text colors */
+body.light .lead{color:#0b1220}
+
+/* Navigation (desktop and mobile) */
+body.light .nav-list a{color:#0b1220}
+@media (max-width:900px){
+  body.light .nav-list{background:#ffffff;border:1px solid #e6e9ee}
+  body.light .nav-list a{color:#0b1220}
+}
+
+/* Muted small text for light theme */
+body.light .muted.small{color:#6b7780}
+
+/* Print profile box (hidden on screen, visible on print) */
+.print-profile{display:none}
+
+/* Print: Professional resume styling */
+@media print{
+  * { margin: 0; padding: 0; }
+  body{
+    background:white;
+    color:#0b1220;
+    font-size:11pt;
+    line-height:1.4;
+    font-family: 'Inter', 'Helvetica', Arial, sans-serif;
+  }
+  
+  /* Hide interactive elements */
+  .site-header,.tools,.nav-toggle,.modal,.btn,.brand{display:none}
+  
+  /* Show print profile box */
+  .print-profile{
+    display:flex;
+    align-items:center;
+    gap:0.2in;
+    padding:0.3in 0.5in;
+    margin-bottom:0.2in;
+    border-bottom:2pt solid #0b1220;
+  }
+  
+  .print-profile-photo{
+    width:1.2in;
+    height:1.2in;
+    border-radius:6px;
+    object-fit:cover;
+    border:1pt solid #0b1220;
+    flex-shrink:0;
+  }
+  
+  .print-profile-info{
+    flex:1;
+  }
+  
+  .print-profile-name{
+    font-size:16pt;
+    font-weight:700;
+    margin:0;
+    color:#0b1220;
+  }
+  
+  .print-profile-title{
+    font-size:11pt;
+    margin:0.02in 0;
+    color:#0b1220;
+  }
+  
+  .print-profile-contact{
+    font-size:10pt;
+    margin:0.02in 0;
+    color:#0b1220;
+  }
+
+
+  
+  /* Page layout */
+  .container{
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding:0.4in 0.5in;
+  }
+  
+  /* Headings */
+  h1{
+    font-size:18pt;
+    font-weight:700;
+    margin:0.2in 0 0.1in 0;
+    color:#0b1220;
+    line-height:1.3;
+  }
+  
+  h2{
+    font-size:12pt;
+    font-weight:700;
+    margin:0.15in 0 0.08in 0;
+    padding-bottom:0.05in;
+    border-bottom:2pt solid #0b1220;
+    color:#0b1220;
+  }
+  
+  h3{
+    font-size:11pt;
+    font-weight:700;
+    margin:0.08in 0 0.04in 0;
+    color:#0b1220;
+  }
+  
+  p{margin:0.05in 0}
+  
+  /* Hero section */
+  .hero{
+    display:block;
+    margin-bottom:0.2in;
+  }
+  
+  .print-profile-contact a{
+    color:#0b1220;
+    text-decoration:underline;
+  }
+  
+  .hero-left{margin-bottom:0.15in}
+  .hero-left h1{margin-bottom:0.05in;font-size:14pt}
+  .hero-left .lead{
+    font-size:10pt;
+    margin-bottom:0.1in;
+    color:#0b1220;
+  }
+  
+  .hero-right{display:none}
+  
+  .profile-card{display:none}
+  
+  .profile-photo{display:none}
+  
+  .cta{display:none}
+
+  
+  /* Skills grid */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0.08in;
+    margin-top:0.08in;
+  }
+  
+  .skill.card{
+    background:transparent;
+    border:1pt solid #0b1220;
+    color:#0b1220;
+    padding:0.08in;
+    font-size:9pt;
+    text-align:center;
+    font-weight:600;
+    break-inside:avoid;
+  }
+  
+  /* Experience/Education cards */
+  .cards{
+    display:block;
+  }
+  
+  .card{
+    background:transparent;
+    border:none;
+    border-left:3pt solid #0b1220;
+    padding-left:0.15in;
+    margin-bottom:0.15in;
+    box-shadow:none;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  
+  .card h3{margin-bottom:0.03in}
+  .card p{font-size:10pt}
+  
+  /* Sections */
+  #skills,#work,#education,#objective{
+    margin-bottom:0.15in;
+  }
+  
+  /* Footer */
+  .site-footer{
+    margin-top:0.2in;
+    padding-top:0.1in;
+    border-top:1pt solid #0b1220;
+    font-size:9pt;
+  }
+  
+  .site-footer p{margin:0.03in 0}
+  
+  .footer-inner{
+    text-align:center;
+  }
+  
+  /* Links in print */
+  a{
+    color:#0b1220;
+    text-decoration:none;
+  }
+  
+  /* Profile and modal hide */
+  .profile-card,.profile-photo,.modal{display:none}
+  
+  /* Ensure text is black and readable */
+  .muted{color:#0b1220;opacity:0.85}
+  
+  /* Page breaks */
+  @page{
+    margin:0.5in;
+  }
+}
+
+/* small tidy */
+a{color:var(--accent-2)}
